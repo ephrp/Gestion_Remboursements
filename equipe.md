@@ -11,6 +11,16 @@ A. Composition de l’équipe
 			- Compétences techniques: coordination de l’équipe, code proprement.
 		- Identifiant git : @dem.alpha_issiaga
 
+          2- M'Belou Bignoza Ephraim
+                - Code Permanent : MBEB92300200
+                - Courriel : m_belou.bignoza_ephraim@courrier.uqam.ca
+                - Meilleur moyen de communication : (438)223-7537
+                - Disponibilité : 9am - 9pm
+                - Description :
+                        - Forces : Hypermnésie(retenir très vite), curiosité.
+                        - Faiblesse : Négligeance.
+                        - Compétences techniques: Développeur,les "Soft skills"(savoir s'adapter aux changements).
+                - Identifiant git : @m_belou.bignoza_ephraim
 
 
 
