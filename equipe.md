@@ -11,7 +11,7 @@ A. Composition de l’équipe
 			- Compétences techniques: coordination de l’équipe, code proprement.
 		- Identifiant git : @dem.alpha_issiaga
 
-          2- M'Belou Bignoza Ephraim
+        2- M'Belou Bignoza Ephraim
                 - Code Permanent : MBEB92300200
                 - Courriel : m_belou.bignoza_ephraim@courrier.uqam.ca
                 - Meilleur moyen de communication : (438)223-7537
@@ -22,7 +22,7 @@ A. Composition de l’équipe
                         - Compétences techniques: Développeur,les "Soft skills"(savoir s'adapter aux changements).
                 - Identifiant git : @m_belou.bignoza_ephraim
              
-              3- OGUNA Chukwudi Antonio
+        3- OGUNA Chukwudi Antonio
                 - Code Permanent : OGUC74290400
                 - Courriel : oguna.chukwudi_Antonio@courrier.uqam.ca
                 - Meilleur moyen de communication : (438)282-3060
