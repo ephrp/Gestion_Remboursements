@@ -29,11 +29,20 @@ A. Composition de l’équipe
                 - Disponibilité : 01 h -  24 h
                 - Description :
                         - Forces : invincible, n'abandonne jamais
-                        - Faiblesse : pas des faiblesse
-                        - Compétences techniques: footballeur, developpeur">
+                        - Faiblesse : Pas de faiblesse
+                        - Compétences techniques: developpeur
                 - Identifiant git : @oguna.chukwudi_antonio
 
-                 
+	4- Deffo Nkongpide Dylane Sanderson
+		- Code Permanent : DEFD22059908
+		- Courriel : deffo_nkongpide.dylane_sanderson@courrier.uqam.ca
+		- Meilleur moyen de communication : (514)814-7265
+		- Disponibilité : 24h
+		- Description :
+			- Forces : Organisé et responsable
+			- Faiblesse : A du mal à accepter les remarques négatives
+			- Compétences techniques : Capacité à bien maintenir un code, capacité a trouver de nouvelles solutions afin d'inover.
+		- Identifiant git : @deffo_nkongpide.dylane_sanderson
             
 B. Charte de l’équipe: 
        
