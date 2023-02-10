@@ -21,7 +21,20 @@ A. Composition de l’équipe
                         - Faiblesse : Négligeance.
                         - Compétences techniques: Développeur,les "Soft skills"(savoir s'adapter aux changements).
                 - Identifiant git : @m_belou.bignoza_ephraim
+             
+              3- OGUNA Chukwudi Antonio
+                - Code Permanent : OGUC74290400
+                - Courriel : oguna.chukwudi_Antonio@courrier.uqam.ca
+                - Meilleur moyen de communication : (438)282-3060
+                - Disponibilité : 01 h -  24 h
+                - Description :
+                        - Forces : invincible, n'abandonne jamais
+                        - Faiblesse : pas des faiblesse
+                        - Compétences techniques: footballeur, developpeur">
+                - Identifiant git : @oguna.chukwudi_antonio
 
-
-
+                 
+            
 B. Charte de l’équipe: 
+       
+
