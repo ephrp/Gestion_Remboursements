@@ -1,0 +1,139 @@
+{
+
+    "A": {
+      "0" : {
+        "pourcentage": 0.25,
+        "montantMax": -1.0
+      },
+      "100" : {
+        "pourcentage": 0.25,
+        "montantMax": -1.0
+      },
+      "200" : {
+        "pourcentage": 0.25,
+        "montantMax": -1.0
+      },
+      "300-399" : {
+        "pourcentage": 0.00,
+        "montantMax": -1.0
+      },
+      "400" : {
+        "pourcentage": 0.00,
+        "montantMax": -1.0
+      },
+      "500" : {
+        "pourcentage": 0.25,
+        "montantMax": -1.0
+      },
+      "600" : {
+        "pourcentage": 0.40,
+        "montantMax": -1.0
+      },
+      "700" : {
+        "pourcentage": 0.00,
+        "montantMax": -1.0
+      }
+    },
+  "B": {
+    "0" : {
+      "pourcentage": 0.50,
+      "montantMax": 40.0
+    },
+    "100" : {
+      "pourcentage": 0.50,
+      "montantMax": 50.0
+    },
+    "200" : {
+      "pourcentage": 1.00,
+      "montantMax": 70.0
+    },
+    "300-399" : {
+      "pourcentage": 0.50,
+      "montantMax": -1.0
+    },
+    "400" : {
+      "pourcentage": 0.00,
+      "montantMax": -1.0
+    },
+    "500" : {
+      "pourcentage": 0.50,
+      "montantMax": 50.0
+    },
+    "600" : {
+      "pourcentage": 1.00,
+      "montantMax": -1.0
+    },
+    "700" : {
+      "pourcentage": 0.70,
+      "montantMax": -1.0
+    }
+  },
+  "C": {
+    "0" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "100" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "200" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "300-399" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "400" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "500" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "600" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    },
+    "700" : {
+      "pourcentage": 0.90,
+      "montantMax": -1.0
+    }
+  },
+  "D": {
+    "0" : {
+      "pourcentage": 1.00,
+      "montantMax": 85.0
+    },
+    "100" : {
+      "pourcentage": 1.00,
+      "montantMax": 75.0
+    },
+    "200" : {
+      "pourcentage": 1.00,
+      "montantMax": 100.0
+    },
+    "300-399" : {
+      "pourcentage": 1.00,
+      "montantMax": -1.0
+    },
+    "400" : {
+      "pourcentage": 1.00,
+      "montantMax": 65.0
+    },
+    "500" : {
+      "pourcentage": 1.00,
+      "montantMax": 75.0
+    },
+    "600" : {
+      "pourcentage": 1.00,
+      "montantMax": 100.0
+    },
+    "700" : {
+      "pourcentage": 1.00,
+      "montantMax": 90.0
+    }
+  }
+}
