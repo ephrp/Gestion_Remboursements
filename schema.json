@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "client": {
+      "type": "string"
+    },
+    "contrat": {
+      "type": "string"
+    },
+    "mois": {
+      "type": "string"
+    },
+    "reclamations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "soin": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string"
+          },
+          "montant": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "soin",
+          "date",
+          "montant"
+        ]
+      }
+    }
+  },
+  "required": [
+    "client",
+    "contrat",
+    "mois",
+    "reclamations"
+  ]
+}
