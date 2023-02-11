@@ -19,6 +19,6 @@ public class Main {
         LectureFichierJson.fichierSortie = args[1];
        Reclamations contrat = CreationObjetReclamations.initialiserObjetReclamations();
        contrat.creerRemboursements();
-       contrat.ecrireContratRembourserment();
+       contrat.ecrireContratRemboursement();
     }
 }
