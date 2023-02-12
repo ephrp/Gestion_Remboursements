@@ -67,7 +67,7 @@ public class Reclamations {
         JSONObject detailsSoin = (JSONObject) ((JSONObject) DonneeCalcul.get(this.contrat)).get(varSoin);
         double pourcentage = ((BigDecimal) detailsSoin.get("pourcentage")).doubleValue();
         double montantMax = ((BigDecimal) detailsSoin.get("montantMax")).doubleValue();
-        double montant = Double.parseDouble(reclamation.montant.replace("$", ""));
+        double montant = Double.parseDouble(reclamation.montant.replace("$", "").replace(",","."));
         double remboursement = calculerRemboursement(montant, pourcentage, montantMax);
         BigDecimal newMontantMax = BigDecimal.valueOf((montantMax > 0) ? montantMax - remboursement : montantMax);
         detailsSoin.put("montantMax", newMontantMax);
