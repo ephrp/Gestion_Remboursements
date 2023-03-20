@@ -10,6 +10,7 @@
 	Pour executer le programme, il faut que ces fichiers soient nécessairement presents:
 		- fichier d'entrée : c'est le fichier à traiter
 		- fichier de comparaison schema.json: c'est le fichier json type qu'on souhaite traiter.
+		-un troisieme argument: le json schema qui est requis pour executer le projet
 		Il va servir à valider le fichier d'entrée (le nombre de champ, le type des
 		champs,...)
 		- fichier donneeCalcul.json : c'est le fichier qui contient le taux et le montant 
