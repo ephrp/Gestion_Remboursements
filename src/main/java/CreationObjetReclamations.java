@@ -1,4 +1,4 @@
-/**
+ /**
  * Université du Québec à Montréal (UQAM) - INF2050 - Groupe 20 - Hiver 2023 - Équipe 20
  *
  * Projet de session
@@ -18,19 +18,20 @@
 import org.json.JSONObject;
 import java.util.ArrayList;
 
+
 public class CreationObjetReclamations {
 
     /**
      * Cette methode permet d'initialiser les attributs de l'objet DonneesTabReclamations avec les valeurs du fichier d'entree qui ont ete validees.
      * @return l'objet DonneesTabReclamations avec ses attributs initialisés
      */
-    public static DonneesTabReclamations initialiserObjetDonneesTabReclamations(JSONObject reclamation) throws Exception {
+    public static DonneesTabReclamations initialiserObjetDonneesTabReclamations(JSONObject reclamation, String fichierSortie) throws Exception {
         int soin = 0;
         String date = "";
-        double montant = 0;
-        if (ValidationDonnee.validerSoin(RecuperationDonnee.soin(reclamation))) soin = RecuperationDonnee.soin(reclamation);
-        if (ValidationDonnee.validerDateSoin(RecuperationDonnee.date(reclamation))) date = RecuperationDonnee.date(reclamation);
-        if (ValidationDonnee.validerMontant(RecuperationDonnee.montant(reclamation))) montant = Double.parseDouble(RecuperationDonnee.montant(reclamation).replace("$", ""));
+        Monnaie montant = null;
+        if (ValidationDonnee.validerSoin(RecuperationDonnee.soin(reclamation), fichierSortie)) soin = RecuperationDonnee.soin(reclamation);
+        if (ValidationDonnee.validerDateSoin(RecuperationDonnee.date(reclamation),fichierSortie)) date = RecuperationDonnee.date(reclamation);
+        if (ValidationDonnee.validerMontant(RecuperationDonnee.montant(reclamation),fichierSortie)) montant = new Monnaie (RecuperationDonnee.montant(reclamation));
         return new DonneesTabReclamations(soin, date, montant);
     }
 
@@ -38,12 +39,12 @@ public class CreationObjetReclamations {
      * Cette methode permet d'ajouter à une liste reclamation tous les objets contenus dans le tableau reclamation du fichier d'entree.
      * @return la liste reclamations
      */
-    public static ArrayList<DonneesTabReclamations> reclamations(String dateContrat) throws Exception {
+    public static ArrayList<DonneesTabReclamations> reclamations(String dateContrat, ArrayList<String> fichiers) throws Exception {
         ArrayList<DonneesTabReclamations> reclamations = new ArrayList<DonneesTabReclamations>();
-        for (Object reclamation: RecuperationDonnee.reclamations()) {
-            DonneesTabReclamations InstanceDeReclamation =  initialiserObjetDonneesTabReclamations((JSONObject) reclamation);
+        for (Object reclamation: RecuperationDonnee.reclamations(fichiers)) {
+            DonneesTabReclamations InstanceDeReclamation =  initialiserObjetDonneesTabReclamations((JSONObject) reclamation, fichiers.get(1));
             if (!InstanceDeReclamation.date.startsWith(dateContrat)) {
-                throw ExceptionDonnee.donneesInvalides();
+                throw ExceptionDonnee.estInvalideDateReclamation(fichiers.get(1));
             }
             reclamations.add(InstanceDeReclamation);
         }
@@ -54,14 +55,13 @@ public class CreationObjetReclamations {
      * Cette methode permet d'initialiser les attributs de l'objet de type Reclamations avec les donnees du fichier d'entree qui ont ete valides.
      * @return l'objet de type reclamations contenant l'id du client, le contrat, le mois et le tableau des reclamations.
      */
-    public static Reclamations initialiserObjetReclamations() throws Exception{
-        String client = "";
+    public static Reclamations initialiserObjetReclamations(ArrayList<String>fichier) throws Exception{
+        String dossier = "";
         String mois = "";
-        String contrat = "";
-        if (ValidationDonnee.validerClient(RecuperationDonnee.client())) client = RecuperationDonnee.client();
-        if (ValidationDonnee.validerMois(RecuperationDonnee.mois())) mois = RecuperationDonnee.mois();
-        if (ValidationDonnee.validerContrat(RecuperationDonnee.contrat())) contrat = RecuperationDonnee.contrat();
-        return new Reclamations(client, contrat, mois, reclamations(mois));
+        if (ValidationDonnee.validerClient(RecuperationDonnee.client(fichier), fichier.get(1)) && ValidationDonnee.validerContrat(RecuperationDonnee.contrat(fichier),fichier.get(1)))
+            dossier = RecuperationDonnee.contrat(fichier) + RecuperationDonnee.client(fichier);
+        if (ValidationDonnee.validerMois(RecuperationDonnee.mois(fichier),fichier.get(1))) mois = RecuperationDonnee.mois(fichier);
+        return new Reclamations(dossier, mois, reclamations(mois,fichier));
     }
 
 }

@@ -1,3 +1,4 @@
+
 /**
  * Université du Québec à Montréal (UQAM) - INF2050 - Groupe 20 - Hiver 2023 - Équipe 20
  *
@@ -17,11 +18,11 @@
 public class DonneesTabReclamations {
     int soin;
     String date;
-    String montant;
+    Monnaie montant;
 
-    public DonneesTabReclamations(int soin, String date, double montant) {
+    public DonneesTabReclamations(int soin, String date, Monnaie montant) {
         this.soin = soin;
         this.date = date;
-        this.montant = String.format("%.2f", montant) + "$";
+        this.montant = montant;
     }
 }

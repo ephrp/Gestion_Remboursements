@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * Université du Québec à Montréal (UQAM) - INF2050 - Groupe 20 - Hiver 2023 - Équipe 20
  *
@@ -14,11 +16,16 @@
 
 public class Main {
     public static void main(String[] args) throws Exception{
-        if (args.length != 2 || !(args[0].endsWith(".json") && args[1].endsWith(".json"))) throw ExceptionFichier.messageErreur(LectureFichierJson.MSG_ARG_INVALIDE);
-        LectureFichierJson.fichierEntree = args[0];
-        LectureFichierJson.fichierSortie = args[1];
-       Reclamations contrat = CreationObjetReclamations.initialiserObjetReclamations();
+        if (args.length != 3 || !(args[0].endsWith(".json") && args[1].endsWith(".json") && args[2].endsWith(".json"))) throw ExceptionFichier.messageErreur(LectureFichierJson.MSG_ARG_INVALIDE);
+        String fichierEntree = args[0];
+        String fichierSortie = args[1];
+        String fichierDuSchema = args[2];
+        ArrayList<String>fichiers = new ArrayList<>();
+        fichiers.add( fichierEntree);
+        fichiers.add( fichierSortie);
+        fichiers.add(fichierDuSchema);
+       Reclamations contrat = CreationObjetReclamations.initialiserObjetReclamations(fichiers);
        contrat.creerRemboursements();
-       contrat.ecrireContratRemboursement();
+       contrat.ecrireContratRemboursement(fichiers.get(1));
     }
 }
