@@ -1,9 +1,6 @@
 #Omettre le dossier .idea
 .idea/*
 
-#Omettre le dossier out
-out/
-
 #Ometrre le fichier .iml
 *.iml
 
