@@ -22,7 +22,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
 public class ValidationDonnee {
-
+    public static String fichierSortie;
     final static String FORMAT_DATE = "yyyy-MM-dd";
     final static String FORMAT_MOIS_ANNEE = "yyyy-MM";
 
@@ -47,8 +47,6 @@ public class ValidationDonnee {
      * Cette methode vérifie si le numéro de client n'est composé que de chiffres
      * @return un booleen.
      */
-
-    //a completer
     public static boolean validerCharClient(String client){
         for (int i = 0; i < client.length(); i++) {
             if (!estUnChiffre(client.charAt(i))) {
@@ -57,28 +55,28 @@ public class ValidationDonnee {
         }
         return true;
     }
+
     /**
      * Cette methode vérifie si le numéro de client est composé de 6 chiffres
      * @return un booleen.
      */
-    public static boolean validerClient(String client) throws Exception {
+    public static boolean validerClient(String client, String fichierSortie) throws Exception {
         if (nbreCharClient(client) && validerCharClient(client)){
             return true;
         }
-        throw ExceptionDonnee.donneesInvalides();
+        throw ExceptionDonnee.estInvalideDossier(fichierSortie);
     }
 
 
     /**
-     * Cette méthode vérifie si le contrat est une lettre A, B, C, ou D.
+     * Cette méthode vérifie si le contrat est une lettre A, B, C, D, ou E.
      * @return un booléen
      */
-    public static boolean validerContrat(String contrat) throws Exception {
-        if (contrat.length() != 1) throw ExceptionDonnee.donneesInvalides();
-        if ((contrat.charAt(0) >= 'A' && contrat.charAt(0) <= 'D')){
+    public static boolean validerContrat(char contrat, String fichierSortie) throws Exception {
+        if ((contrat >= 'A' && contrat <= 'E')){
             return true;
         }
-        throw ExceptionDonnee.donneesInvalides();
+        throw ExceptionDonnee.estInvalideDossier(fichierSortie);
     }
 
 
@@ -86,39 +84,39 @@ public class ValidationDonnee {
      * Cette methode valide le mois du contrat
      * @return un booleen
      */
-    public static boolean validerMois(String mois) throws Exception {
+    public static boolean validerMois(String mois, String fichierSortie) throws Exception {
         try {
             DateFormat df = new SimpleDateFormat(FORMAT_MOIS_ANNEE);
             df.setLenient(false);
             df.parse(mois);
             return true;
         } catch (ParseException e) {
-            throw ExceptionDonnee.donneesInvalides();
+            throw ExceptionDonnee.estInvalideMois(fichierSortie);
         }
     }
     /**
      * Cette methode valide le soin
      * @return un booleen
      */
-    public static boolean validerSoin(int soin) throws Exception {
-        if (soin == 0 || soin == 100 || soin == 200 || (soin >= 300 && soin <=400) || soin == 500 || soin == 600 || soin == 700){
+    public static boolean validerSoin(int soin, String fichierSortie) throws Exception {
+        if (soin == 0 || soin == 100 || soin == 150|| soin == 175 || soin == 200 || (soin >= 300 && soin <=400) || soin == 500 || soin == 600 || soin == 700){
             return true;
         }
-        throw ExceptionDonnee.donneesInvalides();
+        throw ExceptionDonnee.estInvalideSoin(fichierSortie);
     }
 
     /**
      * Cette methode verifie la date du soin
      * @return booleen
      */
-    public static boolean validerDateSoin(String date) throws Exception {
+    public static boolean validerDateSoin(String date, String fichierSortie) throws Exception {
         try {
             DateFormat df = new SimpleDateFormat(FORMAT_DATE);
             df.setLenient(false);
             df.parse(date);
             return true;
         } catch (ParseException e) {
-            throw ExceptionDonnee.donneesInvalides();
+            throw ExceptionDonnee.estInvalideDateSoin(fichierSortie);
         }
     }
 
@@ -127,7 +125,7 @@ public class ValidationDonnee {
      * @return un booleen
      */
     public static boolean validerCharMontant(String montant){
-        String montantSansPoint = montant.replace(".", "");
+        String montantSansPoint = montant.replace(".", "").replace(",","");
         for (int i = 0; i < montantSansPoint.length() - 1; i++) {
             if (!estUnChiffre(montantSansPoint.charAt(i))) return false;
         }
@@ -138,10 +136,10 @@ public class ValidationDonnee {
      * Cette methode valide le montant
      * @return un booleen
      */
-    public static boolean validerMontant(String montant) throws Exception {
+    public static boolean validerMontant(String montant, String fichierSortie) throws Exception {
         if (montant.indexOf('$') == montant.length() - 1 && validerCharMontant(montant)){
             return true;
         }
-        throw ExceptionDonnee.donneesInvalides();
+        throw ExceptionDonnee.estInvalideMontant(fichierSortie);
     }
 }

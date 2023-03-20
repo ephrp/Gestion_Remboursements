@@ -19,16 +19,25 @@
 import java.util.ArrayList;
 
 public class Remboursements {
-    String client ;
+    String dossier ;
     String mois ;
-    String contrat;
     ArrayList<DonneesTabReclamations> remboursements ;
 
-    public Remboursements(String client, String contract, String mois, ArrayList<DonneesTabReclamations> remboursements) {
-        this.client = client;
+    Monnaie total;
+
+    public Remboursements(String dossier, String mois, ArrayList<DonneesTabReclamations> remboursements) {
+        this.dossier = dossier;
         this.mois = mois;
-        this.contrat = contract;
         this.remboursements = remboursements;
+        total = new Monnaie(0);
+
+        for (DonneesTabReclamations remboursement: remboursements) {
+            total = total.additionner(remboursement.montant);
+        }
+    }
+
+    public OutputFormat toOutputFormat() {
+        return new OutputFormat(dossier, mois, remboursements, total.toString());
     }
 
 }

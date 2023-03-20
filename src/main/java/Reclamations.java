@@ -1,4 +1,4 @@
-/**
+ /**
  * Université du Québec à Montréal (UQAM) - INF2050 - Groupe 20 - Hiver 2023 - Équipe 20
  *
  * Projet de session
@@ -17,7 +17,9 @@
  *Cette classe permet d'ecrire dans le fichier de sortie les informations liees au remboursement
  */
 
+import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
@@ -25,25 +27,23 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Reclamations {
-    String client ;
+    String dossier ;
     String mois ;
-    String contrat;
     ArrayList<DonneesTabReclamations> reclamations ;
     ArrayList<DonneesTabReclamations> remboursements ;
     static JSONObject DonneeCalcul;
 
     static {
         try {
-            DonneeCalcul = LectureFichierJson.lectureFichierDonneeCalcul();
+            DonneeCalcul = LectureFichierJson.lectureFichierDonneeCalcul(LectureFichierJson.FICHIER_DONNEE_CALCUL);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-    public Reclamations(String client, String contrat, String mois, ArrayList<DonneesTabReclamations> reclamations) {
-        this.client = client;
+    public Reclamations(String dossier, String mois, ArrayList<DonneesTabReclamations> reclamations) {
+        this.dossier = dossier;
         this.mois = mois;
-        this.contrat = contrat;
         this.reclamations = reclamations;
         this.remboursements = new ArrayList<>();
     }
@@ -51,10 +51,10 @@ public class Reclamations {
     /**
      * Cette methode permet d'ajouter le remboursement calcule à la liste de remboursement
      */
-    public void creerRemboursements() {
+    public void creerRemboursements() throws JSONException {
         for(DonneesTabReclamations reclamation : reclamations){
             String varSoin =  (reclamation.soin >= 300 && reclamation.soin <= 399) ? "300-399" : reclamation.soin + "";
-            double remboursement = obtenirRemboursementDeJson(reclamation, varSoin);
+            Monnaie remboursement = obtenirRemboursementDeJson(reclamation, varSoin);
             this.remboursements.add(new DonneesTabReclamations(reclamation.soin, reclamation.date, remboursement));
         }
     }
@@ -63,13 +63,15 @@ public class Reclamations {
      * Cette methode permet de calculer la valeur du remboursement
      * @return le montant du remboursement
      */
-    private double obtenirRemboursementDeJson(DonneesTabReclamations reclamation, String varSoin) {
-        JSONObject detailsSoin = (JSONObject) ((JSONObject) DonneeCalcul.get(this.contrat)).get(varSoin);
-        double pourcentage = ((BigDecimal) detailsSoin.get("pourcentage")).doubleValue();
-        double montantMax = ((BigDecimal) detailsSoin.get("montantMax")).doubleValue();
-        double montant = Double.parseDouble(reclamation.montant.replace("$", "").replace(",","."));
-        double remboursement = calculerRemboursement(montant, pourcentage, montantMax);
-        BigDecimal newMontantMax = BigDecimal.valueOf((montantMax > 0) ? montantMax - remboursement : montantMax);
+    public Monnaie obtenirRemboursementDeJson(DonneesTabReclamations reclamation, String varSoin) throws JSONException {
+        JSONObject detailsSoin = (JSONObject) ((JSONObject) DonneeCalcul.get(String.valueOf(this.dossier.charAt(0)))).get(varSoin);
+        int pourcentage = (int)detailsSoin.get("pourcentage");
+        Monnaie montantMax = new Monnaie(detailsSoin.get("montantMax").toString());
+        Monnaie montant = reclamation.montant;
+        Monnaie remboursement = calculerRemboursement(montant, pourcentage, montantMax);
+        double tmp = (double)((montantMax.cents > 0) ? montantMax.cents - remboursement.cents : montantMax.cents) / 100;
+
+        BigDecimal newMontantMax = BigDecimal.valueOf(tmp);
         detailsSoin.put("montantMax", newMontantMax);
         return remboursement;
     }
@@ -78,17 +80,18 @@ public class Reclamations {
      * Cette methode calcule le remboursement
      *
      */
-    private double calculerRemboursement(double montant, double pourcentage, double remboursementMax) {
-        return (remboursementMax == -1) ? montant * pourcentage : Math.min(montant * pourcentage, remboursementMax);
+    static Monnaie calculerRemboursement(Monnaie montant, int pourcentage, Monnaie remboursementMax) {
+        Monnaie remboursement = montant.appliquerTaux(pourcentage);
+        return (remboursementMax.cents == -100) ? remboursement : new Monnaie(Math.min(remboursement.cents, remboursementMax.cents));
     }
 
     /**
      * cette methode ecris dans le fichier de sortie les informations lies au remboursement
      */
-    public void ecrireContratRemboursement() throws FileNotFoundException {
-        PrintWriter pw = new PrintWriter(LectureFichierJson.fichierSortie);
-        Remboursements contrat = new Remboursements(client, this.contrat, mois, remboursements);
-        String stringContract = new GsonBuilder().setPrettyPrinting().create().toJson(contrat);
+    public void ecrireContratRemboursement(String fichierSortie) throws FileNotFoundException {
+        PrintWriter pw = new PrintWriter(fichierSortie);
+        Remboursements contrat = new Remboursements(dossier, mois, remboursements);
+        String stringContract = new GsonBuilder().setPrettyPrinting().create().toJson(contrat.toOutputFormat());
         pw.write(stringContract);
         pw.flush();
         pw.close();
