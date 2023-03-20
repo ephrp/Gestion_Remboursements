@@ -1,0 +1,22 @@
+{
+  "dossier":"A100323",
+  "mois": "2022-01",
+  "reclamations": [
+    {
+      "soin": 100,
+
+      "montant": "234.00$"
+
+    },
+    {
+      "soin": 200,
+
+      "montant": "90.00$"
+    },
+    {
+      "soin": 334,
+
+      "montant": "125.00$"
+    }
+  ]
+}
