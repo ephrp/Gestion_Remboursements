@@ -1,1 +1,7 @@
+image: maven:3.6.3-jdk-19
 
+test:
+    script: "mvn test"
+    
+build:
+    script: "mvn clean package"    
