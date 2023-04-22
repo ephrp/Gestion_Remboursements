@@ -7,3 +7,5 @@
 #Omettre le DS Store
 .DS_Store
 
+#Omettre le fichier .gitkeep
+
