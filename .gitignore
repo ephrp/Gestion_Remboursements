@@ -4,3 +4,6 @@
 #Ometrre le fichier .iml
 *.iml
 
+#Omettre le DS Store
+.DS_Store
+
