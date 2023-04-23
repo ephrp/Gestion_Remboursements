@@ -1,7 +1,18 @@
-image: maven:3.8.4-openjdk-17
+image: maven:3.8.4-openjdk-19
+
+stages:
+  - build
+  - test
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+build:
+  stage: build
+  script:
+    - mvn clean package -Dmaven.compiler.source=19 -Dmaven.compiler.target=19 -Dproject.build.sourceEncoding=UTF-8
 
 test:
-    script: "mvn test"
-    
-build:
-    script: "mvn clean package"   
+  stage: test
+  script:
+    - mvn test
