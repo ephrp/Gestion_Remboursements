@@ -1,0 +1,212 @@
+{
+    "A": {
+      "0" : {
+        "pourcentage": 25,
+        "montantMax": -1
+      },
+      "100" : {
+        "pourcentage": 35,
+        "montantMax": 250
+      },
+      "150" : {
+        "pourcentage": 0,
+        "montantMax": -1
+      },
+      "175" : {
+        "pourcentage": 50,
+        "montantMax": 200
+      },
+      "200" : {
+        "pourcentage": 25,
+        "montantMax": 250
+      },
+      "300-399" : {
+        "pourcentage": 0,
+        "montantMax": -1
+      },
+      "400" : {
+        "pourcentage": 0,
+        "montantMax": -1
+      },
+      "500" : {
+        "pourcentage": 25,
+        "montantMax": 150
+      },
+      "600" : {
+        "pourcentage": 40,
+        "montantMax": 300
+      },
+      "700" : {
+        "pourcentage": 0,
+        "montantMax": -1
+      }
+    },
+  "B": {
+    "0" : {
+      "pourcentage": 50,
+      "montantMax": 40
+    },
+    "100" : {
+      "pourcentage": 50,
+      "montantMax": 250
+    },
+    "150" : {
+      "pourcentage": 0,
+      "montantMax": -1
+    },
+    "175" : {
+      "pourcentage": 75,
+      "montantMax": 200
+    },
+    "200" : {
+      "pourcentage": 100,
+      "montantMax": 250
+    },
+    "300-399" : {
+      "pourcentage": 50,
+      "montantMax": -1
+    },
+    "400" : {
+      "pourcentage": 0,
+      "montantMax": -1
+    },
+    "500" : {
+      "pourcentage": 50,
+      "montantMax": 150
+    },
+    "600" : {
+      "pourcentage": 100,
+      "montantMax": 300
+    },
+    "700" : {
+      "pourcentage": 70,
+      "montantMax": -1
+    }
+  },
+  "C": {
+    "0" : {
+      "pourcentage": 90,
+      "montantMax": -1
+    },
+    "100" : {
+      "pourcentage": 95,
+      "montantMax": 250
+    },
+    "150" : {
+      "pourcentage": 85,
+      "montantMax": -1
+    },
+    "175" : {
+      "pourcentage": 90,
+      "montantMax": 200
+    },
+    "200" : {
+      "pourcentage": 90,
+      "montantMax": 250
+    },
+    "300-399" : {
+      "pourcentage": 90,
+      "montantMax": -1
+    },
+    "400" : {
+      "pourcentage": 90,
+      "montantMax": -1
+    },
+    "500" : {
+      "pourcentage": 90,
+      "montantMax": 150
+    },
+    "600" : {
+      "pourcentage": 75,
+      "montantMax": 300
+    },
+    "700" : {
+      "pourcentage": 90,
+      "montantMax": -1
+    }
+  },
+  "D": {
+    "0" : {
+      "pourcentage": 100,
+      "montantMax": 85
+    },
+    "100" : {
+      "pourcentage": 100,
+      "montantMax": 250
+    },
+    "150" : {
+      "pourcentage": 100,
+      "montantMax": 150
+    },
+    "175" : {
+      "pourcentage": 95,
+      "montantMax": 200
+    },
+    "200" : {
+      "pourcentage": 100,
+      "montantMax": 250
+    },
+    "300-399" : {
+      "pourcentage": 100,
+      "montantMax": -1
+    },
+    "400" : {
+      "pourcentage": 100,
+      "montantMax": 65
+    },
+    "500" : {
+      "pourcentage": 100,
+      "montantMax": 150
+    },
+    "600" : {
+      "pourcentage": 100,
+      "montantMax": 300
+    },
+    "700" : {
+      "pourcentage": 100,
+      "montantMax": 90
+    }
+  },
+  "E": {
+    "0" : {
+      "pourcentage": 15,
+      "montantMax": -1
+    },
+    "100" : {
+      "pourcentage": 25,
+      "montantMax": 250
+    },
+    "150" : {
+      "pourcentage": 15,
+      "montantMax": -1
+    },
+    "175" : {
+      "pourcentage": 25,
+      "montantMax": 200
+    },
+    "200" : {
+      "pourcentage": 12,
+      "montantMax": 250
+    },
+    "300-399" : {
+      "pourcentage": 60,
+      "montantMax": -1
+    },
+    "400" : {
+      "pourcentage": 25,
+      "montantMax": 15
+    },
+    "500" : {
+      "pourcentage": 30,
+      "montantMax": 150
+    },
+    "600" : {
+      "pourcentage": 15,
+      "montantMax": 300
+    },
+    "700" : {
+      "pourcentage": 22,
+      "montantMax": -1
+    }
+  }
+}
